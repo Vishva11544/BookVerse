@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("bookverse_theme") || 
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - BookVerse</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <div id="header-container"></div>
+
+  <!-- About Main Content -->
+  <main class="container section-padding">
+    <div class="section-header-center">
+      <span class="section-subtitle">Our Journey & Mission</span>
+      <h1 class="section-title">About BookVerse</h1>
+    </div>
+
+    <!-- About Grid -->
+    <div class="about-grid">
+      <!-- Left Panel: Text content -->
+      <div>
+        <h2 class="about-heading">Connecting readers to worlds of infinite possibilities.</h2>
+        <p class="about-text">BookVerse is a premium online bookstore concept designed to bring the joy of reading right to your screen. From self-improvement and financial literacy to imaginative romance and deep fiction, we gather works that inspire, educate, and entertain.</p>
+        <p class="about-text">Developed as a 2nd Year Computer Science Engineering College Mini Project, this application demonstrates best-practices in vanilla frontend development: clean semantic HTML5, pure CSS3 layouts, and complex local storage state management in ES6 Javascript.</p>
+        
+        <!-- Feature Points -->
+        <div class="about-features">
+          <div class="about-feature-item">
+            <span class="about-feature-icon">✨</span>
+            <div>
+              <h4 class="about-feature-title">Curated Titles</h4>
+              <p class="about-feature-desc">We only stock books with high editorial ratings and reader acclaim.</p>
+            </div>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🚚</span>
+            <div>
+              <h4 class="about-feature-title">Fast Delivery</h4>
+              <p class="about-feature-desc">Enjoy shipping across major regions with free delivery for orders above ₹500.</p>
+            </div>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🔒</span>
+            <div>
+              <h4 class="about-feature-title">Secure Shopping</h4>
+              <p class="about-feature-desc">Clean client-side input validations ensure your order processing is safe.</p>
+            </div>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">💬</span>
+            <div>
+              <h4 class="about-feature-title">Reader Support</h4>
+              <p class="about-feature-desc">Get assistance with your reading list and account queries via email.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Collage -->
+      <div class="about-collage-container">
+        <div class="about-image-collage">
+          <!-- Book 1 (Background left) -->
+          <img src="assets/images/books/alchemist.jpg" alt="The Alchemist" class="about-collage-img-left">
+          <!-- Book 2 (Background right) -->
+          <img src="assets/images/books/atomichabits.png" alt="Atomic Habits" class="about-collage-img-right">
+          <!-- Book 3 (Foreground center) -->
+          <img src="assets/images/books/ikigai.png" alt="Ikigai" class="about-collage-img-center">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Shared Global JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

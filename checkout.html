@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("bookverse_theme") || 
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - BookVerse</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <div id="header-container"></div>
+
+  <!-- Checkout Main Content -->
+  <main class="container section-padding">
+    <div class="section-header" style="margin-bottom: 30px;">
+      <div>
+        <span class="section-subtitle">Secure Gateway</span>
+        <h1 class="section-title">Secure Checkout</h1>
+      </div>
+    </div>
+
+    <!-- Form & Summary Layout -->
+    <div class="checkout-layout">
+      <!-- Left Panel: Forms -->
+      <div class="checkout-form-panel">
+        <form id="checkout-form">
+          <!-- Section 1: Customer Info -->
+          <h3 class="checkout-section-title">Customer Information</h3>
+          <div class="checkout-grid">
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" required placeholder="John">
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" required placeholder="Doe">
+            </div>
+            <div class="form-group checkout-grid-full">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" required placeholder="john.doe@example.com">
+            </div>
+            <div class="form-group checkout-grid-full">
+              <label for="phone">Phone Number (10 digits) *</label>
+              <input type="tel" id="phone" required placeholder="9876543210" pattern="[0-9]{10}">
+            </div>
+          </div>
+
+          <!-- Section 2: Shipping Address -->
+          <h3 class="checkout-section-title">Shipping Address</h3>
+          <div class="checkout-grid">
+            <div class="form-group checkout-grid-full">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" required placeholder="Flat No., Street, Area">
+            </div>
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" required placeholder="Mumbai">
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <select id="state" required class="custom-select"> 
+
+                <option value="" disabled selected>Select State</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="West Bengal">West Bengal</option>
+              </select>
+            </div>
+            <div class="form-group checkout-grid-full">
+              <label for="zip">ZIP / Postal Code (6 digits) *</label>
+              <input type="text" id="zip" required placeholder="400001" pattern="[0-9]{6}">
+            </div>
+          </div>
+
+          <!-- Section 3: Payment Method (UI ONLY) -->
+          <h3 class="checkout-section-title">Payment Method</h3>
+          <div class="payment-options">
+            <div class="payment-option-card active">
+              <input type="radio" id="pay-cod" name="payment-method" value="cod" checked>
+              <div class="payment-option-text">
+                <h4>Cash On Delivery (COD)</h4>
+                <p>Pay with cash upon delivery of your book package.</p>
+              </div>
+            </div>
+            <div class="payment-option-card">
+              <input type="radio" id="pay-card" name="payment-method" value="online">
+              <div class="payment-option-text">
+                <h4>Online Banking / Cards (UPI)</h4>
+                <p>Mock Payment - Complete transaction using online methods (simulated).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Place Order Button -->
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 16px;">
+            Place Order & Pay
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Panel: Summary -->
+      <aside class="summary-panel">
+        <h3 class="summary-title">Items in Order</h3>
+        
+        <!-- Cart listing -->
+        <div id="checkout-items-container" style="border-bottom: 1px solid var(--border-color); margin-bottom: 20px; padding-bottom: 4px;">
+          <!-- Populated by checkout.js -->
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="checkout-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Charge</span>
+          <span id="checkout-shipping">₹0</span>
+        </div>
+        
+        <div class="summary-total-row">
+          <span>Grand Total</span>
+          <span id="checkout-total">₹0</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Custom Success Modal Popup (Overlay) -->
+  <div class="modal-overlay" id="success-modal-overlay">
+    <div class="success-modal">
+      <div class="success-modal-icon">✓</div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for purchasing from BookVerse. We have successfully registered your reading order.</p>
+      
+      <div style="background-color: var(--bg-color); padding: 16px; border-radius: var(--radius-md); text-align: left; margin-bottom: 30px; font-size: 0.9rem; border: 1px solid var(--border-color);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="color: var(--text-secondary);">Order Number:</span>
+          <strong id="success-order-id" style="color: var(--secondary-color);">BV-84729104</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-secondary);">Estimated Delivery:</span>
+          <span id="success-delivery-date" style="font-weight: 600; color: var(--success-color);">Tuesday, July 21</span>
+        </div>
+      </div>
+
+      <button id="success-close-btn" class="btn-primary" style="width: 100%; justify-content: center;">
+        Back to Homepage
+      </button>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Shared Global JS -->
+  <script src="assets/js/main.js"></script>
+  <!-- Custom Select JS -->
+  <script src="assets/js/custom-select.js"></script>
+  <!-- Checkout Specific JS -->
+  <script src="assets/js/checkout.js"></script>
+
+</body>
+</html>

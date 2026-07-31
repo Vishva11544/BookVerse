@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("bookverse_theme") || 
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Books - BookVerse</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <div id="header-container"></div>
+
+  <!-- Shop Main Content -->
+  <main class="container section-padding">
+    <div class="section-header mb-20">
+      <div>
+        <span class="section-subtitle">Exquisite Catalogue</span>
+        <h1 class="section-title">Explore Our Book Vault</h1>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <!-- Sidebar Filters Panel -->
+      <aside class="filter-sidebar">
+        <div class="filter-header">
+          <h3 class="filter-title">Filters</h3>
+          <a href="#" class="clear-filters-btn" id="clear-filters">Clear All</a>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Search</h4>
+          <div class="search-input-wrap">
+            <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+            <input type="text" placeholder="Title, author, genre..." id="search-input" class="search-box-input">
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Category</h4>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <input type="checkbox" value="Non-Fiction" class="category-filter">
+              Non-Fiction
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="Fiction" class="category-filter">
+              Fiction
+            </label>
+          </div>
+        </div>
+
+        <!-- Genre Filter -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Genre</h4>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <input type="checkbox" value="Self-Help" class="genre-filter">
+              Self-Improvement
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="Romance" class="genre-filter">
+              Romance
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="Finance" class="genre-filter">
+              Finance
+            </label>
+          </div>
+        </div>
+
+        <!-- Price range Filter -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Price Limit</h4>
+          <input type="range" min="100" max="500" value="500" class="price-range-slider" id="price-range">
+          <div class="price-range-values">
+            <span>₹100</span>
+            <span id="price-value" style="color: var(--primary-color); font-weight: 700;">₹500</span>
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Minimum Rating</h4>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <input type="checkbox" value="4.7" class="rating-filter">
+              <span>★★★★★</span> 4.7 & Up
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="4.5" class="rating-filter">
+              <span>★★★★☆</span> 4.5 & Up
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="4.3" class="rating-filter">
+              <span>★★★★☆</span> 4.3 & Up
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Shop Display Area -->
+      <div class="shop-content-area">
+        <div class="shop-toolbar">
+          <div class="results-count" id="results-count">Showing 0 books</div>
+          
+          
+          <div class="sort-selector-wrap">
+            <label for="sort-select">Sort By:</label>
+            <select id="sort-select" class="sort-select custom-select">
+
+
+
+              <option value="default">Default Features</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated Stars</option>
+              <option value="name-az">Alphabetical A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Books Cards Grid -->
+        <div class="book-grid" id="books-grid">
+          <!-- Populated Dynamically by books.js -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Shared Global JS -->
+  <script src="assets/js/main.js"></script>
+  <!-- Custom Select JS -->
+  <script src="assets/js/custom-select.js"></script>
+  <!-- Shop Specific JS -->
+  <script src="assets/js/books.js"></script>
+
+</body>
+</html>

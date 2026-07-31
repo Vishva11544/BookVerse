@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("bookverse_theme") || 
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - BookVerse</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <div id="header-container"></div>
+
+  <!-- Cart Main Content -->
+  <main class="container section-padding">
+    <div class="section-header">
+      <div>
+        <span class="section-subtitle">Shopping Trolley</span>
+        <h1 class="section-title">Your Shopping Cart</h1>
+      </div>
+    </div>
+
+    <!-- Dual Layout -->
+    <div class="cart-layout">
+      <!-- Left Panel: Cart list -->
+      <div class="cart-items-panel" id="cart-items-container">
+        <!-- Rendered Dynamically by cart.js -->
+      </div>
+
+      <!-- Right Panel: Summary card -->
+      <aside class="summary-panel">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Charge</span>
+          <span id="cart-shipping">₹0</span>
+        </div>
+        <p class="cart-shipping-note">*Free shipping on purchases of ₹500 or more.</p>
+        
+        <div class="summary-total-row">
+          <span>Grand Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+
+        <a href="checkout.html" class="btn-primary checkout-btn" id="checkout-btn">
+          Proceed to Checkout 💳
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Shared Global JS -->
+  <script src="assets/js/main.js"></script>
+  <!-- Cart Specific JS -->
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

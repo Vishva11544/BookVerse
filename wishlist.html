@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("bookverse_theme") || 
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist - BookVerse</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <div id="header-container"></div>
+
+  <!-- Wishlist Main Content -->
+  <main class="container section-padding">
+    <div class="section-header">
+      <div>
+        <span class="section-subtitle">Bookmarks Collection</span>
+        <h1 class="section-title">Your Reading Wishlist</h1>
+      </div>
+    </div>
+
+    <!-- Wishlist Books Cards Grid -->
+    <div class="wishlist-grid" id="wishlist-grid">
+      <!-- Populated Dynamically by wishlist.js -->
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Shared Global JS -->
+  <script src="assets/js/main.js"></script>
+  <!-- Wishlist Specific JS -->
+  <script src="assets/js/wishlist.js"></script>
+</body>
+</html>
