@@ -23,7 +23,7 @@ BookVerse is a frontend online bookstore website built using HTML, CSS, and Java
 - Local Storage
 
 ## Project Structure
-
+```
 BookVerse/
 │
 ├── assets/
@@ -41,6 +41,7 @@ BookVerse/
 ├── index.html
 ├── wishlist.html
 └── README.md
+```
 
 ## Highlights
 
